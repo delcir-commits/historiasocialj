@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>História Social: Comprando um Salgado</title>
+    <title>História Social: Indo à Lanchonete</title>
     <style>
         * {
             margin: 0;
@@ -288,7 +288,7 @@
     <!-- Tela de Login -->
     <div id="loginScreen" class="login-container">
         <h1 style="color: #333; margin-bottom: 10px;">História Social</h1>
-        <p style="color: #666; margin-bottom: 30px;">Comprando um Salgado</p>
+        <p style="color: #666; margin-bottom: 30px;">Indo à Lanchonete</p>
         
         <form id="loginForm" class="login-form">
             <div class="form-group">
@@ -313,7 +313,7 @@
         <div class="content">
             <!-- Header -->
             <div class="header">
-                <h1>História Social: Comprando um Salgado</h1>
+                <h1>História Social: Indo à Lanchonete</h1>
                 <p>Uma aventura com João Guilherme e Silas</p>
             </div>
 
@@ -458,4 +458,5 @@
         const progressFill = document.getElementById('progressFill');
 
         const prevButton = document.getElementById('prevButton');
+
 (Content truncated due to size limit. Use page ranges or line ranges to read remaining content)
