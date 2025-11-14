@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História Social: Comprando um Salgado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .app-container {
+            background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: none;
+        }
+        
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #1976d2;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: #2196f3;
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .page-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            color: #1976d2;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .page-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .page-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .page-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .page-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .action-button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .action-button:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .action-button.completed {
+            background: #4caf50;
+        }
+        
+        .action-button.completed:hover {
+            background: #45a049;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .nav-button {
+            background: white;
+            border: 2px solid #2196f3;
+            color: #2196f3;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover:not(:disabled) {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .instructions p {
+            color: #856404;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #2196f3;
+        }
+        
+        .login-button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .login-button:hover {
+            background: #1976d2;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .login-footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .page-content {
+                flex-direction: column;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="login-container">
+        <h1 style="color: #333; margin-bottom: 10px;">História Social</h1>
+        <p style="color: #666; margin-bottom: 30px;">Comprando um Salgado</p>
+        
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="password">Senha de Acesso</label>
+                <input type="password" id="password" placeholder="Digite a senha" required>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;">
+                Senha incorreta. Tente novamente.
+            </div>
+            
+            <button type="submit" class="login-button">Entrar</button>
+        </form>
+        
+        <div class="login-footer">
+            Acesso restrito para uso terapêutico
+        </div>
+    </div>
+
+    <!-- Aplicação Principal -->
+    <div id="appContainer" class="app-container">
+        <div class="content">
+            <!-- Header -->
+            <div class="header">
+                <h1>História Social: Comprando um Salgado</h1>
+                <p>Uma aventura com João Guilherme e Silas</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-text">
+                <span>Progresso</span>
+                <span id="progressText">1 de 6</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 16.67%"></div>
+            </div>
+
+            <!-- Page Content -->
+            <div id="pageCard" class="page-card">
+                <h2 id="pageTitle" class="page-title">A Preparação para a Aventura</h2>
+                
+                <div class="page-content">
+                    <div class="page-image">
+                        <img id="pageImage" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf" alt="João">
+                    </div>
+                    
+                    <div class="page-text">
+                        <p id="pageDescription" class="page-description">
+                            Hoje é um dia especial! Eu, João Guilherme, vou sair para comprar um salgado delicioso. Meu amigo Silas vai comigo. Antes de sair, eu preciso pegar o meu cordão de identificação e o meu tablet, que é o meu comunicador. Isso me ajuda a estar preparado e a me comunicar quando eu quiser. Silas me lembra: "João, não esqueça seu cordão e seu tablet!"
+                        </p>
+                        
+                        <div id="buttonsContainer" class="buttons">
+                            <!-- Botões serão inseridos dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button id="prevButton" class="nav-button" disabled>
+                    ← Anterior
+                </button>
+
+                <button id="homeButton" class="nav-button">
+                    🏠 Início
+                </button>
+
+                <button id="nextButton" class="nav-button">
+                    Próxima →
+                </button>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>📋 Instruções para o AT (Silas):</h3>
+                <p>
+                    Use esta história social como guia durante a saída. Clique nos botões junto com João Guilherme 
+                    para marcar as ações completadas. Lembre-se de seguir as orientações específicas de cada objetivo 
+                    conforme descrito no documento de supervisão.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das páginas
+        const pages = [
+            {
+                id: 1,
+                title: "A Preparação para a Aventura",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "Hoje é um dia especial! Eu, João Guilherme, vou sair para comprar um salgado delicioso. Meu amigo Silas vai comigo. Antes de sair, eu preciso pegar o meu cordão de identificação e o meu tablet, que é o meu comunicador. Isso me ajuda a estar preparado e a me comunicar quando eu quiser. Silas me lembra: \"João, não esqueça seu cordão e seu tablet!\"",
+                buttons: [
+                    { text: "Peguei meu cordão!", action: "cordao" },
+                    { text: "Peguei meu tablet!", action: "tablet" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Pedindo o Dinheiro",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "Para comprar o salgado, eu preciso de dinheiro ou do cartão. Silas me ajuda a lembrar de pedir para a mamãe. Eu digo: \"Mamãe, por favor, posso ter o dinheiro/cartão para o salgado?\" A mamãe me entrega e eu guardo com cuidado. Silas me pergunta: \"Onde você vai guardar o dinheiro, João?\"",
+                buttons: [
+                    { text: "Guardei no bolso!", action: "bolso" },
+                    { text: "Guardei na mochila!", action: "mochila" }
+                ]
+            },
+            {
+                id: 3,
+                title: "O Caminho até a Vendedora",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "Agora é hora de ir! No caminho, eu ando com cuidado, sempre na calçada e perto do Silas. Eu olho por onde ando, prestando atenção no meio-fio e nos degraus. Quando chegamos em um cruzamento, paramos e olhamos para os dois lados antes de atravessar. Silas sempre me diz: \"Fique perto, João, e olhe para os carros!\"",
+                buttons: [
+                    { text: "Estou atento!", action: "atento" },
+                    { text: "Olhei para os dois lados!", action: "olhei" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Na Vendedora Ambulante",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "Chegamos na vendedora! Ela tem muitos salgados gostosos. Eu escolho o meu preferido e, com a ajuda do Silas, peço diretamente para a vendedora. \"Olá, eu gostaria de um salgado de queijo, por favor!\" Se a vendedora olhar para o Silas, ele me lembra: \"João, é com você!\"",
+                buttons: [
+                    { text: "Pedi meu salgado!", action: "pediu" },
+                    { text: "Qual salgado você quer?", action: "escolha" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Pagando pelo Salgado",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "A vendedora me diz o preço do salgado. Eu presto atenção e pego o dinheiro ou o cartão para pagar. Se precisar, Silas me ajuda a usar a calculadora para conferir o valor. Eu entrego o pagamento e, se tiver troco, eu confiro e guardo. Silas me pergunta: \"O valor está certo, João?\"",
+                buttons: [
+                    { text: "Paguei e conferi o troco!", action: "pagou" },
+                    { text: "Preciso de ajuda com a calculadora.", action: "calculadora" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Voltando para Casa e Relatando",
+                image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAAEOCAIAAABZwC9aAAAQAElEQVR4Aez9d7xtVXX+AT/PXHuf",
+                text: "Com o salgado na mão, voltamos para casa, sempre perto do Silas e com segurança. Chegando em casa, eu conto para a mamãe (ou para outra pessoa) sobre a minha saída. Eu falo o que eu fiz, o que eu comprei e como eu me senti. Silas pode me mostrar as fotos que ele tirou para me ajudar a lembrar. Que saída legal!",
+                buttons: [
+                    { text: "Contei tudo!", action: "contou" },
+                    { text: "Gostei muito do salgado!", action: "gostou" }
+                ]
+            }
+        ];
+
+        // Estado da aplicação
+        let currentPage = 0;
+        let completedActions = new Set();
+
+        // Elementos DOM
+        const loginScreen = document.getElementById('loginScreen');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+
+        const pageTitle = document.getElementById('pageTitle');
+        const pageImage = document.getElementById('pageImage');
+        const pageDescription = document.getElementById('pageDescription');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+
+        const prevButton = document.getElementById('prevButton');
+(Content truncated due to size limit. Use page ranges or line ranges to read remaining content)
